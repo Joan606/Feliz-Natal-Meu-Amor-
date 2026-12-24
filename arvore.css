@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:linear-gradient(#2b2766,#6a5a9e 55%,#d9cfe8);color:#fff6e6;font-family:Montserrat,sans-serif;text-align:center;overflow-x:hidden;padding:32px 16px}
+h1{font:600 clamp(2.6rem,10vw,4.2rem) 'Cormorant Garamond',serif}
+p{max-width:460px;margin:8px auto;line-height:1.6}
+svg{width:100%;max-width:520px;overflow:visible}
+.luz{animation:pisca 3s ease-in-out infinite}
+@keyframes pisca{0%,35%,100%{opacity:1}55%,70%{opacity:.18}85%{opacity:.85}}
+.estrela{transform-origin:200px 45px;animation:pulsa 2.4s ease-in-out infinite;filter:drop-shadow(0 0 10px #ffd966)}
+@keyframes pulsa{50%{transform:scale(1.18)}}
+.bola{cursor:pointer;outline:none;animation:balanca 3s ease-in-out infinite;transform-box:fill-box;transform-origin:top center}
+@keyframes balanca{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.bola:hover circle.aro,.bola:focus circle.aro{stroke:#fff;stroke-width:5}
+.neve{position:fixed;top:-12px;border-radius:50%;background:#fff;pointer-events:none;animation:cai linear infinite}
+@keyframes cai{to{transform:translate(40px,105vh)}}
+#modal{position:fixed;inset:0;background:#030a1ce6;display:none;place-content:center;justify-items:center;gap:14px;padding:20px;z-index:2}
+#modal.aberto{display:grid}
+#modal img{max-width:90vw;max-height:70vh;border:8px solid #fff6e6;border-radius:6px}
+button{font:500 1rem Montserrat,sans-serif;padding:10px 24px;border:0;border-radius:30px;background:#e8b75a;color:#10203f;cursor:pointer}
+.clica{cursor:pointer;outline:none}
+.clica:hover,.clica:focus{filter:brightness(1.3) drop-shadow(0 0 8px #ffe27a)}
+.vale{background:#fff6e6;color:#10203f;border:3px dashed #a8323e;border-radius:14px;padding:26px 22px;width:min(320px,86vw);animation:surge .6s ease-out}
+.vale h2{font:600 2.3rem 'Cormorant Garamond',serif;color:#a8323e}
+.relogio{width:min(440px,94vw);animation:surge .6s ease-out}
+@keyframes surge{from{transform:scale(.3) rotate(-8deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+#modal{background:#fbf7eef7;color:#3a2a2a;overflow:auto;align-content:safe center}
+#modal img#grande{width:min(280px,76vw);height:min(280px,76vw);object-fit:cover;border-radius:50%;border:8px solid #a8323e}
+#legenda{font:600 1.5rem 'Cormorant Garamond',serif}
+.envelope{position:relative;width:min(320px,88vw);padding-top:90px}
+.envelope:before{content:"";position:absolute;left:0;right:0;top:0;height:91px;background:#1f5c43;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.vale{position:relative;width:100%;background:#fffdf7;border:2px solid #1f5c43;outline:6px solid #fffdf7;border-radius:4px;animation:sobe .9s ease-out}
+.vale h2{font-style:italic}
+.selo{display:inline-grid;place-content:center;width:62px;height:62px;border-radius:50%;background:#a8323e;color:#f3cf7a;font-size:30px;border:4px double #f3cf7a;margin-top:8px}
+@keyframes sobe{from{transform:translateY(120px);opacity:0}}
+#carta{margin-top:12px}
+.contador{animation:surge .6s ease-out}
+.brilho{font-size:110px;line-height:1;color:#e8b023;text-shadow:0 0 30px #ffd966;animation:pulsa 2.4s ease-in-out infinite}
+.numeros{display:flex;justify-content:center;gap:26px;text-transform:uppercase;font-size:.75rem;letter-spacing:2px;color:#a8323e}
+.numeros b{display:block;font:600 4.5rem 'Cormorant Garamond',serif;color:#10203f}
+#hora{font-size:1.5rem;font-variant-numeric:tabular-nums}
+.papel{max-width:420px;background:#fffdf7;padding:24px;box-shadow:0 8px 30px #0003;animation:sobe .9s ease-out}
+.papel h2{font:italic 600 2rem 'Cormorant Garamond',serif;color:#a8323e}
+.polaroides{display:flex;justify-content:center;gap:10px;margin:14px 0}
+.polaroides figure{background:#fff;padding:7px;box-shadow:0 3px 10px #0004;transform:rotate(-4deg)}
+.polaroides figure+figure{transform:rotate(4deg)}
+.polaroides img{width:100%;max-width:140px;display:block}
+.polaroides figcaption{font:600 1rem 'Cormorant Garamond',serif}
+#modal img#grande{border-radius:18px}
+/* centralização, título e botões */
+body{padding-top:14px}
+#arvore{display:block;margin:0 auto}
+header h1{font-size:clamp(3rem,11vw,5.2rem);line-height:1.1;color:#ffe59a;text-shadow:0 0 18px #ffb52e99,0 3px 0 #8a2b3a}
+.dica{display:inline-block;margin:6px auto 26px;padding:8px 20px;border:1px solid #ffe59a88;border-radius:30px;background:#10203f99;font-weight:500}
+.botoes{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:28px}
+#carta{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 26px 14px 16px;border-radius:14px;color:#7a1f2b;background:linear-gradient(160deg,#fffaf0,#f3e3c3);border:3px double #a8323e;box-shadow:0 8px 24px #0005;transition:transform .2s}
+#carta:hover{transform:translateY(-4px) rotate(-1deg)}
+#carta b{display:block;font:600 1.5rem 'Cormorant Garamond',serif}
+.lacre{display:grid;place-content:center;width:54px;height:54px;border-radius:50%;font-size:28px;background:#a8323e;border:3px solid #f3cf7a}
+#musica{background:#a8323e;color:#fff;border:2px solid #f3cf7a}
+
+/* telas abertas com cor e destaque */
+#modal{color:#fff6e6;background:radial-gradient(circle,#ffffff55 1.5px,transparent 2px) 0 0/46px 46px,radial-gradient(circle at 50% 30%,#3d4a9e,#17184a 55%,#3b0d25)}
+.contador{width:min(560px,94vw)}
+.contador p i{font:italic 600 2.2rem 'Cormorant Garamond',serif;color:#ffe59a}
+.brilho{width:min(230px,55vw);display:block;margin:0 auto;filter:drop-shadow(0 0 28px #ffc93c)}
+.numeros{gap:12px;color:#ffe59a;font-weight:700;font-size:.85rem}
+.numeros div{flex:1;padding:14px 4px;border-radius:20px;background:linear-gradient(#c22f45,#7d1530);border:3px solid #f3cf7a;box-shadow:0 10px 24px #0007}
+.numeros b{font:700 clamp(3.2rem,15vw,5.5rem) Montserrat,sans-serif;color:#fff;text-shadow:0 4px 0 #0005}
+#hora{display:inline-block;margin-top:20px;padding:10px 24px;border-radius:40px;background:#0f5a3c;border:3px solid #f3cf7a;font-size:clamp(1.8rem,8vw,2.8rem);font-weight:700;color:#fff}
+#fechar{padding:14px 40px;font-weight:700;color:#fff;background:linear-gradient(#d23a50,#8f1b33);border:3px solid #f3cf7a;box-shadow:0 6px 16px #0007}
+#fechar:hover{transform:scale(1.07)}
+.papel{max-width:min(500px,92vw);color:#3a2020;border:10px solid #a8323e;outline:5px solid #1f7a52;border-radius:12px;background:linear-gradient(#fffaf0,#ffeccb);box-shadow:0 0 45px #ffc93c88;margin:8px}
+.papel:before{content:"🎄 🎅 🎁";display:block;font-size:2.2rem}
+.papel h2{font-size:2.6rem}
+.papel p{font-size:1.05rem}
+
+/* cores de desenho */
+body{background:linear-gradient(#3326a8,#7b4fe0 45%,#ff9ac4 80%,#ffe0c2);background-attachment:fixed}
+#arvore{max-width:min(760px,96vw,92vh);position:relative}
+#bolas .aro{stroke:#ffd000;stroke-width:5}
+.vale{border:4px solid #3a1530;outline:8px solid #ffd000}
+.envelope:before{background:#12b85c}
+.numeros div{background:linear-gradient(#ff4d67,#d9103a)}
+#hora{background:#10a85a}
+header,.botoes,#arvore{position:relative;z-index:1}
+#modal{z-index:4}
+#modal.aberto{animation:aparece .5s ease-out}
+#modal.aberto>*{animation:entra .7s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes aparece{from{opacity:0}}
+@keyframes entra{from{opacity:0;transform:translateY(40px) scale(.7)}}
+/* abertura */
+#abertura{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;cursor:pointer;background:radial-gradient(circle at 50% 30%,#6a48d0,#1b1456 70%);transition:opacity 1.2s,transform 1.2s,visibility 1.2s}
+#abertura.saiu{opacity:0;transform:scale(1.4);visibility:hidden}
+.guia{font-size:150px;line-height:1;color:#ffd000;text-shadow:0 0 40px #ffd000;animation:entra 1s both,pulsa 2s 1s infinite}
+#abertura span{clip-path:inset(-20% 100% -20% 0);animation:escreve 1.3s var(--d) forwards steps(30)}
+@keyframes escreve{to{clip-path:inset(-20% -5% -20% 0)}}
+.mao{font:700 2.1rem Caveat,cursive;color:#ffd9ea}
+.nomes{font:600 clamp(2.4rem,11vw,4.4rem) 'Cormorant Garamond',serif}
+.nomes em{font-style:normal;color:#ff4d7a}
+.toque{margin-top:24px;font-size:.95rem;color:#ffe59a}
+/* a árvore surge aos poucos */
+body:not(.aberta) #arvore>*{opacity:0}
+.aberta #arvore>*{animation:surgir 1s var(--a,.2s) both}
+.aberta #folhas{--a:.5s}.aberta #enfeites{--a:1.4s}.aberta #luzes{--a:1.8s}.aberta #bolas{--a:2.2s}.aberta #fundo{--a:2.6s}.aberta #presentes{--a:2.9s}
+@keyframes surgir{from{opacity:0;translate:0 -30px}}
+.aberta #arvore>.estrela{animation:pulsa 2.4s infinite}
+/* noite mágica */
+#ceu{position:fixed;inset:0;background:radial-gradient(circle at 85% 12%,#fff6c4 0 34px,#fff6c455 38px,transparent 90px),linear-gradient(#050520,#16104a 60%,#3a1a5e);opacity:0;transition:opacity 1.8s;pointer-events:none}
+.noite #ceu{opacity:1}
+#arvore{transition:filter 1.5s}
+.noite #arvore{filter:drop-shadow(0 0 22px #ffd36b88)}
+#magia{position:fixed;right:18px;bottom:18px;z-index:3;width:68px;height:68px;padding:0;font-size:34px;border:4px solid #fff;background:#ff2e75;animation:pulsa 1.8s infinite}
+.faisca,.coracao{position:fixed;pointer-events:none;font-style:normal;z-index:2}
+.faisca{color:#fff3a8;animation:pisca 2s infinite}
+.coracao{bottom:-40px;font-size:30px;animation:voa 4s ease-out both}
+@keyframes voa{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+
+/* cenário */
+#cenario{position:fixed;inset:0;width:100%;height:100%;max-width:none;z-index:0;pointer-events:none;transition:filter 1.8s}
+.noite #cenario{filter:brightness(.45) saturate(1.3)}
+.aurora{opacity:.18;filter:blur(18px);animation:pisca 9s infinite;transition:opacity 2s}
+.noite .aurora{opacity:.9}
+#arvore{max-width:min(700px,96vw,80vh);filter:drop-shadow(0 18px 14px #1a2a5a77)}
+#player{max-width:90vw}
+
+/* estrela com brilho */
+.guia{width:min(260px,62vw);overflow:visible;filter:drop-shadow(0 0 25px #ffd35a)}
+.raios,.halo{transform-origin:100px 100px}
+.raios{animation:gira 18s linear infinite}
+.halo{animation:pulsa 2s infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+#arvore>.estrela,.aberta #arvore>.estrela{filter:drop-shadow(0 0 8px #fff3a0) drop-shadow(0 0 24px #ffc21f)}
+#bolas .aro{stroke:#e9c25a;stroke-width:4}
+
+/* botão de música */
+#musica{display:flex;align-items:center;gap:14px;text-align:left;padding:10px 22px 10px 10px;color:#fff;background:linear-gradient(135deg,#14532f,#0b2f22);border:2px solid #e9c25a;box-shadow:0 8px 22px #0006,inset 0 0 14px #e9c25a44}
+#musica b{display:block;font:600 1.4rem 'Cormorant Garamond',serif;color:#ffe59a}
+.disco{display:grid;place-content:center;width:52px;height:52px;border-radius:50%;font-size:22px;background:repeating-radial-gradient(#222 0 3px,#3a3a3a 4px 5px);border:3px solid #c22f45}
+.ondas{display:flex;align-items:flex-end;gap:3px;height:24px}
+.ondas i{width:4px;height:6px;border-radius:3px;background:#ffe59a}
+.tocando .disco{animation:gira 3s linear infinite}
+.tocando .ondas i{animation:onda .8s ease-in-out infinite alternate}
+.ondas i:nth-child(2){animation-delay:.3s!important}.ondas i:nth-child(3){animation-delay:.6s!important}.ondas i:nth-child(4){animation-delay:.15s!important}
+@keyframes onda{to{height:24px}}
+
+/* bolinhas com foto, discretas */
+#bolas .aro{stroke:#e9c25a;stroke-width:1.8}
+#bolas .bola:hover .aro,#bolas .bola:focus .aro{stroke:#fff;stroke-width:3}
+
+/* contador claro e delicado */
+#modal:has(.contador){background:#faf7eef0;color:#2b3327;gap:6px;padding:12px}
+.contador{display:flex;flex-direction:column;align-items:center}
+.estrelaOuro{width:130px;filter:drop-shadow(0 0 22px #f6d77e);animation:pulsa 2.6s ease-in-out infinite}
+.contador .frase{font:italic 500 1.6rem 'Cormorant Garamond',serif;color:#6d6a5c}
+.contador .numeros{gap:0;color:#a3172b;font:600 .75rem Montserrat,sans-serif;letter-spacing:4px}
+.contador .numeros div{flex:none;min-width:105px;padding:0 10px;background:none;border:0;border-radius:0;box-shadow:none}
+.contador .numeros div+div{border-left:1px solid #d8d0bd}
+.contador .numeros b{font:400 5rem/1.1 'Cormorant Garamond',serif;color:#2b3327;text-shadow:none;letter-spacing:0;font-variant-numeric:lining-nums}
+.contador .contando{font:italic 500 1.3rem 'Cormorant Garamond',serif;color:#6d6a5c}
+.contador #hora{margin:0 0 0 6px;padding:0;background:none;border:0;font:600 1.2rem Montserrat,sans-serif;color:#a3172b;font-style:normal}
+.contador .aviso{font:italic 500 1.3rem 'Cormorant Garamond',serif;color:#a3172b;margin:2px auto}
+.contador .cartinha{width:min(230px,70vw);cursor:pointer;filter:drop-shadow(0 8px 10px #0003);transform:rotate(-2deg);transition:transform .25s}
+.contador .cartinha:hover{transform:scale(1.07) rotate(1deg)}
+#modal:has(.contador) #legenda,#modal:has(.contador) #grande{display:none}
+#modal:has(.contador) #fechar{position:fixed;top:16px;right:16px;width:46px;height:46px;padding:0;font-size:0;color:#2b3327;background:#fff;border:1px solid #d8d0bd}
+#modal:has(.contador) #fechar::after{content:"✕";font-size:18px}

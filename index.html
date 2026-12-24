@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A nossa árvore</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Caveat:wght@700&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="arvore.css">
+</head>
+<body>
+<div id="ceu"></div>
+<div id="abertura" role="button" tabindex="0" onkeydown="if(event.key==='Enter')this.click()">
+  <svg class="guia" viewBox="0 0 200 200"><defs><radialGradient id="halo"><stop offset="0" stop-color="#fff6c0"/><stop offset=".35" stop-color="#ffc93c" stop-opacity=".6"/><stop offset="1" stop-color="#ffc93c" stop-opacity="0"/></radialGradient></defs>
+    <circle class="halo" cx="100" cy="100" r="100" fill="url(#halo)"/><g class="raios" fill="#fff3b0" opacity=".55"><path d="M100 100L97 0L103 0Z" transform="rotate(0 100 100)"/><path d="M100 100L97 0L103 0Z" transform="rotate(30 100 100)"/><path d="M100 100L97 0L103 0Z" transform="rotate(60 100 100)"/><path d="M100 100L97 0L103 0Z" transform="rotate(90 100 100)"/><path d="M100 100L97 0L103 0Z" transform="rotate(120 100 100)"/><path d="M100 100L97 0L103 0Z" transform="rotate(150 100 100)"/><path d="M100 100L97 0L103 0Z" transform="rotate(180 100 100)"/><path d="M100 100L97 0L103 0Z" transform="rotate(210 100 100)"/><path d="M100 100L97 0L103 0Z" transform="rotate(240 100 100)"/><path d="M100 100L97 0L103 0Z" transform="rotate(270 100 100)"/><path d="M100 100L97 0L103 0Z" transform="rotate(300 100 100)"/><path d="M100 100L97 0L103 0Z" transform="rotate(330 100 100)"/></g>
+    <path fill="#ffc21f" stroke="#fff8d5" stroke-width="3" stroke-linejoin="round" d="M100 30L117 80L170 82L128 114L143 166L100 136L57 166L72 114L30 82L83 80Z"/><path fill="#ffeb8a" d="M100 30V100L30 82L83 80ZM100 100L170 82L128 114ZM100 100L143 166L100 136ZM100 100L57 166L72 114Z"/></svg>
+  <span class="mao" style="--d:.6s">Feliz Natal, meu amor</span>
+  <span class="nomes" style="--d:2s">Joan <em>❤</em> Larissa</span>
+  <span class="mao" style="--d:3.4s">nosso 2º Natal juntos</span>
+  <span class="mao" style="--d:4.8s">com amor, Jojo</span>
+  <span class="toque" style="--d:6s">toque para abrir</span>
+</div>
+<button id="magia" aria-label="Noite mágica" aria-pressed="false">🎁</button>
+<header><h1>A nossa árvore</h1>
+<p class="dica">✨ Toque nas bolinhas, na estrela e nos presentes ✨</p></header>
+
+<svg id="arvore" viewBox="0 0 400 500">
+  <defs>
+    <linearGradient id="verde" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f9b5b"/><stop offset="1" stop-color="#0d4a33"/>
+    </linearGradient>
+  </defs>
+  <path fill="#4d5f8f" opacity=".7" d="M22 480l24-90 24 90zM0 485l16-60 16 60zM336 480l26-100 26 100zM372 488l16-62 16 62z"/>
+  <rect x="178" y="420" width="44" height="45" fill="#6b4226"/>
+  <ellipse cx="200" cy="482" rx="195" ry="18" fill="#e8f1ff" opacity=".85"/>
+  <g id="folhas" fill="none" stroke-linecap="round"></g>
+  <g fill="none" stroke="#06251a" stroke-width="1.6">
+    <path class="fio" d="M168 105 Q200 128 240 100"/>
+    <path class="fio" d="M135 170 Q165 205 200 190 Q240 195 270 165"/>
+    <path class="fio" d="M112 232 Q190 285 294 222"/>
+    <path class="fio" d="M80 298 Q130 345 200 315 Q270 345 325 290"/>
+    <path class="fio" d="M62 372 Q130 420 205 385 Q280 410 350 355"/>
+    <path class="fio" d="M38 425 Q110 450 190 425 Q290 455 368 418"/>
+  </g>
+  <g id="enfeites"></g>
+  <g id="luzes"></g>
+  <g class="estrela"><circle cx="200" cy="47" r="46" fill="#ffe27a" opacity=".18"/>
+    <path stroke="#fff3c4" stroke-width="1.5" stroke-linecap="round" d="M200 -12v16M141 47h16M243 47h16M160 8l10 10M240 8l-10 10"/>
+    <path fill="#f4b73f" stroke="#fff3c4" stroke-width="2" stroke-linejoin="round" d="M200 12L209 36L235 37L215 53L222 78L200 64L178 78L185 53L165 37L191 36Z"/>
+    <path fill="#ffe59a" d="M200 12V47L165 37L191 36ZM200 47L235 37L215 53ZM200 47L222 78L200 64ZM200 47L178 78L185 53Z"/></g>
+  <g id="bolas"></g>
+  <g id="fundo"></g>
+  <g id="presentes"></g>
+</svg>
+
+<div class="botoes">
+  <audio id="player" loop preload="auto"></audio>
+  <button id="carta"><span class="lacre">🎅</span><span><b>Carta do Papai Noel</b><small>Tem uma entrega para você</small></span></button>
+  <button id="musica"><span class="disco">❄</span><span class="texto"><b>Nossa música</b><small id="estado">toque para ouvir</small></span><span class="ondas"><i></i><i></i><i></i><i></i></span></button>
+</div>
+
+<div id="modal">
+  <img id="grande" alt="">
+  <div id="extra"></div>
+  <p id="legenda"></p>
+  <div id="nav" hidden><button id="ant" aria-label="Foto anterior">‹</button> <span id="conta"></span> <button id="prox" aria-label="Próxima foto">›</button></div>
+  <button id="fechar">Fechar</button>
+</div>
+
+<script src="arvore.js"></script>
+<script src="cenario.js"></script>
+</body>
+</html>
